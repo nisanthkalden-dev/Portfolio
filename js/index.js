@@ -1887,7 +1887,7 @@ if (!REDUCED) {
   requestAnimationFrame(loop);
 })();
 
-// hero portrait: the colour copy is revealed only in a circle under the cursor
+// hero portrait: the colour copy is revealed in a circle under the mouse cursor
 (function portraitReveal() {
   const pic = document.querySelector('.hero__pic');
   const color = pic && pic.querySelector('.hero__pic-color');
@@ -1904,11 +1904,14 @@ if (!REDUCED) {
     const r = pic.getBoundingClientRect();
     mx = e.clientX - r.left;
     my = e.clientY - r.top;
+    pic.classList.add('is-revealing');
     if (!queued) { queued = true; requestAnimationFrame(paint); }
   };
+  const hide = () => pic.classList.remove('is-revealing');
 
-  pic.addEventListener('pointerenter', aim, { passive: true });
   pic.addEventListener('pointermove', aim, { passive: true });
+  pic.addEventListener('pointerleave', hide, { passive: true });
+  pic.addEventListener('pointercancel', hide, { passive: true });
 })();
 
 if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initHeader, { once: true }); } else { initHeader(); }

@@ -597,21 +597,20 @@
     opacity: 0;
     transition: opacity 0.45s ease;
     pointer-events: none;
-    --reveal: 130px;
+    --reveal: clamp(48px, 13vmin, 130px);
     -webkit-mask-image: radial-gradient(circle var(--reveal) at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.92) 42%, rgba(0, 0, 0, 0) 100%);
     mask-image: radial-gradient(circle var(--reveal) at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.92) 42%, rgba(0, 0, 0, 0) 100%);
   }
 
-  .hero__pic:hover .hero__pic-color,
-  .hero__pic:focus-within .hero__pic-color {
+  /* set by the cursor-tracking script, so clicks/taps alone reveal nothing */
+  .hero__pic.is-revealing .hero__pic-color {
     opacity: 1;
   }
 
   @media (hover: none) {
     .hero__portrait img {
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.14));
+      filter: grayscale(1) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.14));
     }
-    .hero__portrait .hero__pic-color { display: none; }
   }
 
   .hero__bar {
@@ -2036,7 +2035,7 @@
       max-height: 46vh;
       object-fit: contain;
       object-position: bottom center;
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.14));
+      filter: grayscale(1) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.14));
       border-radius: 0;
     }
 
@@ -2210,7 +2209,7 @@
 
     .hero__portrait img {
       max-height: 39vh;
-      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.16));
+      filter: grayscale(1) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.16));
     }
 
     .grid {
